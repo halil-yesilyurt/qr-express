@@ -7,8 +7,6 @@ import { useQRHistory } from './hooks/useQRHistory'
 import { useDarkMode } from './hooks/useDarkMode'
 import { SIZES, ERROR_LEVELS, DEFAULT_URL } from './constants'
 import { ErrorCorrectionLevel } from './types'
-// @ts-ignore
-import { ShareOptions } from './components/ShareOptions'
 import { jsPDF } from 'jspdf'
 
 function App() {
@@ -42,7 +40,8 @@ function App() {
       try {
         const urlObj = new URL(url || DEFAULT_URL)
         fileName = urlObj.hostname.replace(/^www\./, '')
-      } catch (e) {
+      } catch {
+        return `qr-code.${format}`
       }
       return `${fileName}.${format}`
     }
