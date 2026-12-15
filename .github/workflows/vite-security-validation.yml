@@ -19,12 +19,6 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
-      - name: Generate patched Vite lockfile
-        run: |
-          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev 'vite@^6.4.6'
-          npm audit fix --package-lock-only --ignore-scripts --no-fund || echo 'Non-forced audit fix left findings; final audit will determine status.'
-          sed 's/^/MIGRATION_MANIFEST|/' package.json
-          sed 's/^/MIGRATION_LOCK|/' package-lock.json
       - id: install
         run: npm ci
       - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
