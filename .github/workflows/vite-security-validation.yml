@@ -22,9 +22,14 @@ jobs:
       - name: Generate patched Vite lockfile
         run: |
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund --save-dev 'vite@^6.4.6'
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || echo 'Non-forced audit fix left findings; final audit will determine status.'
           sed 's/^/MIGRATION_MANIFEST|/' package.json
           sed 's/^/MIGRATION_LOCK|/' package-lock.json
-      - run: npm ci
-      - run: npm run build
-      - run: npm run lint --if-present
-      - run: npm audit --audit-level=low
+      - id: install
+        run: npm ci
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run lint --if-present
+      - if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm audit --audit-level=low
