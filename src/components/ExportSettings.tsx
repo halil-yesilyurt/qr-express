@@ -99,11 +99,11 @@ export function ExportSettings({
             Download Options
           </h3>
           <div className="flex flex-col md:flex-row gap-2" role="group" aria-label="Download options">
-            {['PNG', 'SVG', 'PDF'].map((format) => (
+            {(['png', 'svg', 'pdf'] as const).map((format) => (
               <button
                 key={format}
                 type="button"
-                onClick={() => onDownload(format.toLowerCase() as any)}
+                onClick={() => onDownload(format)}
                 className={`w-full md:flex-1 px-4 py-2.5 rounded-md transition-colors text-base font-medium ${
                   hasUrl
                     ? 'bg-indigo-600 text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2'
@@ -111,7 +111,7 @@ export function ExportSettings({
                 }`}
                 disabled={!hasUrl}
               >
-                Download {format}
+                Download {format.toUpperCase()}
               </button>
             ))}
           </div>
