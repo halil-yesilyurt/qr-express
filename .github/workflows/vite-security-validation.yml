@@ -23,6 +23,7 @@ jobs:
         run: |
           npm pkg delete 'devDependencies.jest' 'devDependencies.@types/jest' 'devDependencies.jspdf'
           npm pkg set 'dependencies.jspdf=^4.2.1' 'devDependencies.vitest=^5.1.2' 'devDependencies.vite=^8.3.7' 'devDependencies.@vitejs/plugin-react=^6.1.0' 'overrides.brace-expansion@1=1.1.22' 'overrides.sucrase.glob=14.0.6' 'overrides.minimatch@9=^11.0.8'
+          rm package-lock.json
           npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           sed 's/^/MIGRATION_MANIFEST|/' package.json
           sed 's/^/MIGRATION_LOCK|/' package-lock.json
