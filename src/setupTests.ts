@@ -21,9 +21,9 @@ Object.defineProperty(window, 'matchMedia', {
 URL.createObjectURL = vi.fn().mockReturnValue('mock-url');
 
 // Mock XMLSerializer
-window.XMLSerializer = vi.fn().mockImplementation(() => ({
-  serializeToString: vi.fn().mockReturnValue('<svg></svg>'),
-}));
+window.XMLSerializer = vi.fn(function () {
+  return { serializeToString: vi.fn().mockReturnValue('<svg></svg>') };
+});
 
 // Mock canvas
 const mockCanvas = document.createElement('canvas');
